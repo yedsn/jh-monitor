@@ -161,8 +161,10 @@ function mtIntervalUnitOptions(selectedUnit) {
 function buildMonitorTaskForm(task) {
   task = task || {};
   var interval = mtIntervalFromTask(task);
+  var taskId = task.task_id ? mtAttr(task.task_id) : '';
   return '<form id="monitorTaskForm" class="pd15">' +
-    '<input type="hidden" name="task_id" value="' + mtAttr(task.task_id || '') + '">' +
+    '<div class="line mtb10"><span class="tname">任务ID</span><input name="task_id" class="bt-input-text" style="width:330px" maxlength="64" value="' + taskId + '" placeholder="留空自动生成，如 nas_sync"' + (task.task_id ? ' readonly' : '') + '></div>' +
+    '<div class="c7" style="margin-left:100px">' + (task.task_id ? '任务ID不可修改，避免影响已有日志关联。' : '支持字母、数字、下划线和短横线，最多64位。<br>不同监控实例可使用相同ID，本实例内不可重复。') + '</div>' +
     '<div class="line mtb10"><span class="tname">监控项名称</span><input name="task_name" class="bt-input-text" style="width:330px" value="' + mtAttr(task.task_name || '') + '" placeholder="主备 NAS 同步"></div>' +
     '<div class="line mtb10"><span class="tname">检查频率</span><input name="interval_value" type="number" min="1" class="bt-input-text" style="width:80px" value="' + mtAttr(interval.value) + '"><select name="interval_unit" class="bt-input-text ml-2" style="width:90px">' + mtIntervalUnitOptions(interval.unit) + '</select></div>' +
     '<div class="line mtb10"><span class="tname">启用状态</span><select name="enabled" class="bt-input-text" style="width:120px"><option value="1"' + (toNumber(task.enabled, 1) === 1 ? ' selected' : '') + '>启用</option><option value="0"' + (toNumber(task.enabled, 1) === 0 ? ' selected' : '') + '>停用</option></select></div>' +
@@ -190,7 +192,7 @@ function openMonitorTaskAdd() {
   layer.open({
     type: 1,
     title: '添加监控任务',
-    area: ['520px', '300px'],
+    area: ['520px', '380px'],
     content: buildMonitorTaskForm({enabled: 1, interval_value: 1, interval_unit: 'day'}),
     btn: ['保存', '取消'],
     yes: function(index) {
@@ -214,7 +216,7 @@ function openMonitorTaskEdit(taskId) {
   layer.open({
     type: 1,
     title: '编辑监控任务',
-    area: ['520px', '300px'],
+    area: ['520px', '380px'],
     content: buildMonitorTaskForm(task),
     btn: ['保存', '取消'],
     yes: function(index) {

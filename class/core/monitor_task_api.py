@@ -325,7 +325,11 @@ CREATE TABLE IF NOT EXISTS monitor_task (
 
     def addApi(self):
         self.ensureMonitorTaskSchema()
-        task_id = self._buildTaskId()
+        task_id = request.form.get('task_id', '').strip() or self._buildTaskId()
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', task_id):
+            return jh.returnJson(False, '任务ID只能包含字母、数字、下划线和短横线，最多64个字符')
+        if self.getTaskById(task_id):
+            return jh.returnJson(False, '任务ID已存在，请使用其他ID')
         ok, msg, data = self._validateTaskPayload(task_id)
         if not ok:
             return jh.returnJson(False, msg)
