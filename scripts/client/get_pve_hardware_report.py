@@ -52,7 +52,7 @@ DEFAULT_THRESHOLDS = {
     'disk_warn': 80,
     'disk_crit': 90,
     'temp_warn': 70,
-    'temp_crit': 85,
+    'temp_crit': 90,
     'io_wait_warn': 20,
     'io_wait_crit': 40,
 }
